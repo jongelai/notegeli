@@ -134,7 +134,7 @@ function cargarNotas(filtro = '') {
         card.innerHTML = `
             <div class="card-body p-3">
                 <div class="d-flex justify-content-between align-items-start gap-2">
-                    <p class="mb-1 text-break flex-grow-1 pe-2" style="white-space: pre-wrap; font-size: inherit;">${iconoPrivada}${escapeHtml(nota.texto)}</p>
+                    <p class="nota-texto mb-1 text-break flex-grow-1 pe-2">${iconoPrivada}${escapeHtml(nota.texto)}</p>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                         <button class="btn btn-sm btn-outline-secondary border-0 p-1 rounded-circle" onclick="abrirEditor(${nota.id})" title="Editar nota">
                             <i class="bi bi-pencil fs-6"></i>
