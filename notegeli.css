@@ -650,3 +650,7 @@ body.dark-mode .card .badge.bg-warning {
     transform: none !important;
     z-index: 5 !important;
 }
+body.dark-mode .nota-texto {
+    color: #f8f9fa !important;
+    opacity: 1 !important;
+}
