@@ -130,17 +130,14 @@ function cargarNotas(filtro = '') {
         }
 
         let iconoPrivada = nota.privada ? '<i class="bi bi-key-fill text-warning me-1" title="Nota privada"></i>' : '';
-
+        card.dataset.id = nota.id;
         card.innerHTML = `
             <div class="card-body p-3">
                 <div class="d-flex justify-content-between align-items-start gap-2">
                     <p class="nota-texto mb-1 text-break flex-grow-1 pe-2">${iconoPrivada}${escapeHtml(nota.texto)}</p>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                        <button class="btn btn-sm btn-outline-secondary border-0 p-1 rounded-circle" onclick="abrirEditor(${nota.id})" title="Editar nota">
-                            <i class="bi bi-pencil fs-6"></i>
-                        </button>
-                        <button class="btn btn-sm btn-danger p-1 px-2 rounded-2 shadow-sm" onclick="eliminarNota(${nota.id})" title="Eliminar nota" style="background-color: #dc3545; border: none;">
-                            <i class="bi bi-trash-fill fs-6 text-white"></i>
+                        <button class="btn btn-sm btn-danger p-1 px-2 rounded-2 shadow-sm" onclick="eliminarNota(${nota.id})" title="Eliminar nota">
+                            <i class="bi bi-trash-fill fs-6 "></i>
                         </button>
                     </div>
                 </div>
@@ -623,3 +620,12 @@ function abrirModalAyuda() {
     const modal = new bootstrap.Modal(modalEl);
     modal.show();
 }
+document.getElementById('notes-scroll-container')?.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, .badge')) return;
+
+    const card = e.target.closest('.note-item');
+    if (!card) return;
+
+    const id = Number(card.dataset.id);
+    if (id) abrirEditor(id);
+});
